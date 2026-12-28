@@ -1,0 +1,40 @@
+=== 验收对象: reference-solution (reference-solution) ===
+PASS  A1 关键源码文件齐全（路由/控制器/校验请求/状态机/错误码/前端 client 与 store）
+PASS  A2 种子数据 seed.json 自洽（12 条、id 唯一、状态合法、total_cents=Σqty×unit_price）
+PASS  A3 task.md 契约完整（端点、错误码、状态机、验收标准）
+PASS  A4 verifier 自身契约：使用契约执行器并支持 --target 参数
+PASS  B1 解析路由表：routes/api.php 至少 6 条路由
+PASS  B2 GET /health 路由已注册
+PASS  B3 GET /orders（列表） 路由已注册
+PASS  B4 POST /orders（建单） 路由已注册
+PASS  B5 GET /orders/{id}（详情） 路由已注册
+PASS  B6 PATCH /orders/{id}/status（状态流转） 路由已注册
+PASS  C 校验用例「合法请求通过」
+PASS  C 校验用例「缺 customer 应拒绝」
+PASS  C 校验用例「customer 超 80 应拒绝」
+PASS  C 校验用例「items 空数组应拒绝」
+PASS  C 校验用例「items 超 20 项应拒绝」
+PASS  C 校验用例「qty=0 应拒绝」
+PASS  C 校验用例「qty=100 应拒绝」
+PASS  C 校验用例「unit_price 非整数应拒绝」
+PASS  C 校验用例「note 超 200 应拒绝」
+PASS  C 校验用例「缺 items.sku 应拒绝」
+PASS  D 状态机用例「pending→paid」
+PASS  D 状态机用例「pending→cancelled」
+PASS  D 状态机用例「paid→shipped」
+PASS  D 状态机用例「paid→cancelled」
+PASS  D 状态机用例「shipped→completed」
+PASS  D 状态机用例「pending→shipped」
+PASS  D 状态机用例「completed→pending」
+PASS  D 状态机用例「cancelled→paid」
+PASS  D 状态机用例「shipped→cancelled」
+PASS  E1 ErrorCode 常量齐全（7 个错误码）
+PASS  E2 config/orders.php 分页配置（max_page_size=50、default_page_size=10）
+PASS  F1 store 初始状态（loading=false/error=null/orders=[]/page=1/total=0）
+PASS  F2 loadOrders 成功：state.orders/total/page 更新且 error=null
+PASS  F3 createOrder 失败时 state.error=VALIDATION_ERROR
+PASS  F4 setPage(2) 翻页 + changeStatus 失败映射 INVALID_TRANSITION
+PASS  G1 修复态无 TODO(22278) 残留
+PASS  G2 前端 client.js 解包统一错误体（error.code）并携带 Idempotency-Key
+
+=== 结果（reference-solution）：37 passed, 0 failed ===
